@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARF Rechner – Rohfütterung für deinen Hund</title>
+  <meta name="description" content="Berechne die tägliche BARF-Ration deines Hundes und ihre Zusammensetzung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">🦴</span>
+      <div>
+        <h1>BARF Rechner</h1>
+        <p class="tagline">Rohfütterung leicht gemacht</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Eingabe -->
+    <section class="card" aria-labelledby="profil-titel">
+      <h2 id="profil-titel">Hundeprofil</h2>
+      <form id="dog-form" novalidate>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="name" placeholder="z. B. Bock" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Gewicht (kg)</span>
+          <input type="number" id="weight" min="0.5" step="0.1" placeholder="z. B. 18" required />
+        </label>
+
+        <label class="field">
+          <span>Lebensphase</span>
+          <select id="phase">
+            <option value="puppy2">Welpe (2–4 Monate)</option>
+            <option value="puppy4">Welpe (4–6 Monate)</option>
+            <option value="puppy6">Junghund (6–12 Monate)</option>
+            <option value="adult" selected>Erwachsen</option>
+            <option value="senior">Senior</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Aktivität</span>
+          <select id="activity">
+            <option value="low">Ruhig / wenig aktiv</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">Sehr aktiv / Sporthund</option>
+          </select>
+        </label>
+
+        <fieldset class="field goal" id="goal-wrap">
+          <legend>Fütterungsziel</legend>
+          <div class="seg">
+            <label><input type="radio" name="goal" value="keep" checked /> Halten</label>
+            <label><input type="radio" name="goal" value="gain" /> Zunehmen</label>
+            <label><input type="radio" name="goal" value="lose" /> Abnehmen</label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Ration berechnen</button>
+          <button type="button" class="btn ghost" id="save-btn">Profil speichern</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Ergebnis -->
+    <section class="card result" id="result" hidden aria-live="polite">
+      <h2>Tagesration für <span id="r-name">deinen Hund</span></h2>
+      <div class="total">
+        <div class="total-amount"><span id="r-total">0</span><small>g / Tag</small></div>
+        <p class="total-sub"><span id="r-percent">0</span>% des Körpergewichts</p>
+      </div>
+
+      <h3>Zusammensetzung</h3>
+      <p class="hint">80 % tierische, 20 % pflanzliche Anteile</p>
+      <ul class="components" id="components"></ul>
+
+      <details class="info">
+        <summary>Wie wird gerechnet?</summary>
+        <p id="explain"></p>
+      </details>
+    </section>
+
+    <!-- Gespeicherte Profile -->
+    <section class="card profiles" aria-labelledby="profile-titel">
+      <h2 id="profile-titel">Gespeicherte Hunde</h2>
+      <ul class="profile-list" id="profile-list"></ul>
+      <p class="empty" id="profiles-empty">Noch keine Profile gespeichert.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>⚠️ Diese App liefert Richtwerte. Bei Welpen, Krankheit, Trächtigkeit oder Unsicherheit halte bitte Rücksprache mit Tierarzt oder Ernährungsberater.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
