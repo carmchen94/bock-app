@@ -14,11 +14,14 @@
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Topbar */
@@ -26,6 +29,10 @@ body {
   background: var(--accent);
   color: #fff;
   padding: 18px 24px;
+  /* Safe-Area für iPhone-Notch / Dynamic Island */
+  padding-top: max(18px, env(safe-area-inset-top));
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
 }
 .brand { display: flex; align-items: center; gap: 14px; max-width: 1100px; margin: 0 auto; }
 .brand-logo { font-size: 34px; }
@@ -53,8 +60,12 @@ body {
 .profiles { grid-column: 2; }
 
 @media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; margin-top: 18px; gap: 16px; }
   .result, .profiles { grid-column: 1; }
+  .card { padding: 18px; }
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; }
+  .total-amount { font-size: 34px; }
 }
 
 /* Form */
@@ -62,11 +73,15 @@ body {
 .field > span, legend { font-size: 13px; font-weight: 600; color: var(--muted); }
 input, select {
   font: inherit;
-  padding: 10px 12px;
+  font-size: 16px; /* verhindert ungewolltes Zoomen in iOS Safari */
+  padding: 12px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fdfcfa;
   color: var(--ink);
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
 }
 input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 
@@ -78,7 +93,8 @@ input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color:
 .actions { display: flex; gap: 10px; margin-top: 6px; }
 .btn {
   font: inherit; font-weight: 600;
-  padding: 11px 18px;
+  padding: 13px 18px;
+  min-height: 48px; /* angenehme Touch-Fläche */
   border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
@@ -147,6 +163,8 @@ input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color:
 
 /* Footer */
 .footer {
-  max-width: 1100px; margin: 10px auto 40px; padding: 0 20px;
+  max-width: 1100px; margin: 10px auto 40px;
+  padding: 0 20px;
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
 }
 .footer p { font-size: 13px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; margin: 0; }
